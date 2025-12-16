@@ -1,0 +1,156 @@
+:root {
+    --primary: #3182F6;
+    --primary-dark: #1B64DA;
+    --bg-color: #F2F4F6;
+    --text-main: #191F28;
+    --text-sub: #8B95A1;
+    --white: #FFFFFF;
+    --danger: #F04452;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+    margin-top: 40px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: var(--text-sub);
+    font-size: 15px;
+}
+
+.upload-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 40px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 2px dashed #E5E8EB;
+    margin-bottom: 20px;
+}
+
+.upload-card:hover, .upload-card.dragover {
+    border-color: var(--primary);
+    background-color: #F8F9FA;
+}
+
+.upload-card.selected {
+    border-style: solid;
+    border-color: var(--primary);
+    background-color: #E8F3FF;
+}
+
+.icon-area {
+    font-size: 40px;
+    margin-bottom: 16px;
+}
+
+.upload-card p {
+    color: var(--text-sub);
+    font-size: 15px;
+}
+
+button {
+    width: 100%;
+    background-color: var(--primary);
+    color: var(--white);
+    border: none;
+    border-radius: 16px;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button:disabled {
+    background-color: #D1D6DB;
+    cursor: not-allowed;
+}
+
+button:hover:not(:disabled) {
+    background-color: var(--primary-dark);
+}
+
+.result-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 24px;
+    margin-top: 24px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    animation: slideUp 0.3s ease-out;
+}
+
+.result-card.hidden {
+    display: none;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.result-header {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.score-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.score-box .label {
+    color: var(--text-sub);
+}
+
+.score-box .score {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.verdict {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+.meta {
+    font-size: 12px;
+    color: var(--text-sub);
+    text-align: right;
+    margin-top: 10px;
+}

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIRE Image Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>이미지 위변조 분석</h1>
+            <p>DIRE 기술로 AI 생성 여부를 확인하세요.</p>
+        </header>
+
+        <main>
+            <div class="upload-card" id="drop-zone">
+                <div class="icon-area">
+                    🖼️
+                </div>
+                <p>이미지를 여기에 드래그하거나 클릭해서 업로드</p>
+                <input type="file" id="file-input" accept="image/*" hidden>
+            </div>
+
+            <button id="analyze-btn" disabled>분석하기</button>
+
+            <div id="result-area" class="result-card hidden">
+                <div class="result-header">분석 결과</div>
+                <div class="result-content">
+                    <div class="score-box">
+                        <span class="label">합성 확률</span>
+                        <span class="score" id="prob-score">-</span>
+                    </div>
+                    <div class="verdict" id="verdict-text">-</div>
+                    <div class="meta" id="meta-info"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const dropZone = document.getElementById('drop-zone');
+        const fileInput = document.getElementById('file-input');
+        const analyzeBtn = document.getElementById('analyze-btn');
+        const resultArea = document.getElementById('result-area');
+        let selectedFile = null;
+
+        // Drag & Drop
+        dropZone.addEventListener('click', () => fileInput.click());
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        });
+        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+            handleFile(e.dataTransfer.files[0]);
+        });
+        fileInput.addEventListener('change', (e) => handleFile(e.target.files[0]));
+
+        function handleFile(file) {
+            if (file && file.type.startsWith('image/')) {
+                selectedFile = file;
+                dropZone.querySelector('p').textContent = `선택됨: ${file.name}`;
+                dropZone.classList.add('selected');
+                analyzeBtn.disabled = false;
+                resultArea.classList.add('hidden');
+            }
+        }
+
+        // Analyze
+        analyzeBtn.addEventListener('click', async () => {
+            if (!selectedFile) return;
+
+            analyzeBtn.textContent = '분석 중...';
+            analyzeBtn.disabled = true;
+
+            const formData = new FormData();
+            formData.append('image', selectedFile);
+
+            try {
+                const response = await fetch('/analyze', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await response.json();
+
+                if (data.error) {
+                    alert('오류 발생: ' + data.error);
+                } else {
+                    showResult(data);
+                }
+            } catch (err) {
+                alert('서버 오류 발생');
+                console.error(err);
+            } finally {
+                analyzeBtn.textContent = '분석하기';
+                analyzeBtn.disabled = false;
+            }
+        });
+
+        function showResult(data) {
+            resultArea.classList.remove('hidden');
+            const probPercent = (data.probability * 100).toFixed(2);
+            document.getElementById('prob-score').textContent = `${probPercent}%`;
+
+            const verdictTitle = document.getElementById('verdict-text');
+            if (data.probability > 0.5) {
+                verdictTitle.textContent = 'AI 생성 이미지일 가능성이 높습니다.';
+                verdictTitle.style.color = '#F04452'; // Red
+            } else {
+                verdictTitle.textContent = '실제 촬영 이미지일 가능성이 높습니다.';
+                verdictTitle.style.color = '#3182F6'; // Blue
+            }
+
+            document.getElementById('meta-info').textContent = `Device: ${data.device}`;
+        }
+    </script>
+</body>
+
+</html>
