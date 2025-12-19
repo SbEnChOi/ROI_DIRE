@@ -1,3 +1,22 @@
+
+## app img 
+
+
+<img width="643" height="394" alt="Image" src="https://github.com/user-attachments/assets/f910c94e-015f-4c63-acef-21fa13e9b17b" />
+<img width="953" height="1010" alt="Image" src="https://github.com/user-attachments/assets/e7fab222-e041-41dd-a856-4c319cedaabd" />
+<img width="557" height="346" alt="Image" src="https://github.com/user-attachments/assets/0c46b80d-2acf-4ae5-9a1b-c7b60f851063" />
+<img width="1779" height="485" alt="Image" src="https://github.com/user-attachments/assets/cf74cc4a-6ae0-433c-9dbb-6470831fb53c" />
+<img width="340" height="49" alt="Image" src="https://github.com/user-attachments/assets/b56fde77-210f-456f-a8b3-e38a6571618c" />
+<img width="1070" height="400" alt="Image" src="https://github.com/user-attachments/assets/4625ecce-74fa-4805-8899-30ecc85629a2" />
+<img width="1422" height="522" alt="Image" src="https://github.com/user-attachments/assets/b48fec1f-d215-4686-8e15-9b2a097a5bc3" />
+<img width="1087" height="421" alt="Image" src="https://github.com/user-attachments/assets/6a012cc4-5a5c-406c-b820-80e815ef122f" />
+<img width="865" height="635" alt="Image" src="https://github.com/user-attachments/assets/13e09d1d-7498-4781-b057-3224878e0ef6" />
+<img width="885" height="965" alt="Image" src="https://github.com/user-attachments/assets/d595921b-db9e-4e61-97fc-b8ecbdb48a5a" />
+<img width="650" height="1321" alt="Image" src="https://github.com/user-attachments/assets/8f110178-fff3-47b5-929a-b54098d84872" />
+<img width="667" height="1329" alt="Image" src="https://github.com/user-attachments/assets/03ed8ef6-025e-41ef-8361-ffbe417f474b" />
+
+
+
 # DIRE for Diffusion-Generated Image Detection (ICCV 2023)
 <b> <a href='https://zhendongwang6.github.io/'>Zhendong Wang</a>, <a href='https://jianminbao.github.io/'>Jianmin Bao</a>, <a href='http://staff.ustc.edu.cn/~zhwg/'>Wengang Zhou</a>, Weilun Wang, Hezhen Hu, Hong Chen, <a href='http://staff.ustc.edu.cn/~lihq/en/'>Houqiang Li </a> </b>
 
@@ -83,3 +102,6 @@ If you find this work useful for your research, please cite our paper:
   year={2023}
 }
 ```
+
+
+
